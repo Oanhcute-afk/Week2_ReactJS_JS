@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div class="images">
+  </div>
+  <script>
+    const imgContainer = document.querySelector('.images')
+
+    const CreateImage = function(imgPath){
+      return new Promise((res,rej)=>{
+        const img =document.createElement('img')
+        
+        img.src = imgPath;
+
+        img.addEventListener('load', ()=>{
+          imgContainer.append(img)
+          res(img);
+        })
+        img.addEventListener('error', ()=>{
+          rej(new Error('IMG not found'));
+        })
+      })
+    }
+    let currentIMG;
+    const wait = function (seconds){
+      new Promise(resolve => {
+        setTimeout(resolve, seconds *1000);
+      })
+    }
+
+    CreateImage('https://picsum.photos/300')
+    .then(img =>{
+      currentIMG = img;
+      console.log('Image 1 loaded');
+      return wait(5);
+    })
+    .then (()=>{
+      currentIMG.style.display = 'none'
+      return CreateImage('https://picsum.photos/300')
+    })
+    .then(img =>{
+      currentIMG = img;
+      console.log('IMG 2 loading');
+      return wait(5)
+    })
+    .then (()=>{
+      currentIMG.style.display = 'none'
+    })
+    .catch(err=>{
+      console.log(err);
+      
+    })
+  </script>
+</body>
+</html>
